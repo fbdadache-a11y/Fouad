@@ -1,315 +1,103 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fouad Dadache — Portfolio</title>
-  <meta name="description" content="Personal portfolio of Fouad Bahaeddin Dadache — Business Administration student, AI-assisted builder (vibe coding) and designer based in Algeria." />
-  <meta name="author" content="Fouad Bahaeddin Dadache" />
-  <meta name="theme-color" content="#F1ECE6" />
-  <meta property="og:title" content="Fouad Dadache — Portfolio" />
-  <meta property="og:description" content="Business Administration student, AI-assisted builder & designer based in Algeria." />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="fr_FR" />
-  <meta property="og:locale:alternate" content="ar_DZ" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23191511'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f1eae0' font-family='Georgia,serif' font-size='14' font-weight='700'>FD</text></svg>" />
-  <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/interactions.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fouad Dadache</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4ead9;--ink:#24201b;--soft:#6d6253;--rule:#b9ab94;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{color:var(--ink);font:1.15rem/1.8 "Newsreader","Amiri",serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap{max-width:70rem;margin:auto;padding:0 1.25rem}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding-block:.75rem;border-bottom:1px solid var(--ink)}
+nav a{text-decoration:none}
+.langs{margin-inline-start:auto}
+button{font:inherit;background:none;border:0;color:var(--soft);padding:0 .5rem;cursor:pointer}
+button[aria-pressed=true]{color:var(--ink);text-decoration:underline}
+h1,h2,h3{font-weight:500;line-height:1.3}
+header{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center;padding-block:2.5rem;border-bottom:4px double var(--ink)}
+h1{font-size:clamp(3.2rem,11vw,8rem);line-height:1.05;letter-spacing:-.02em}
+[dir=rtl] h1{letter-spacing:0;line-height:1.3}
+header img{width:100%;-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent)}
+.head{font-size:1.7rem;font-style:italic;line-height:1.4;margin-block:1rem}
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ink)}
+.ledger div{padding:1rem .75rem;color:var(--soft);font-size:1rem;line-height:1.4}
+.ledger div+div{border-inline-start:1px solid var(--rule)}
+.ledger b{display:block;color:var(--ink);font-weight:400;font-size:clamp(2rem,7vw,4rem)}
+section{padding-block:3rem;border-bottom:1px solid var(--ink)}
+h2{font-size:clamp(2.2rem,6vw,3.5rem);margin-bottom:1.5rem}
+h3{font-size:1.5rem}
+section>div{columns:2 22rem;column-gap:3rem;column-rule:1px solid var(--rule)}
+#about>div>p:first-child::first-letter{float:left;font-size:4.2em;line-height:.9;padding-inline-end:.1em}
+[dir=rtl] #about>div>p:first-child::first-letter{float:none;font-size:inherit}
+p{margin-bottom:.8rem}
+ul{padding-inline-start:1.2rem}
+.item{break-inside:avoid;margin-bottom:2rem}
+.item img{width:100%;display:block;margin-block:.75rem}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+footer{padding-block:2rem;color:var(--soft)}
+@media(max-width:44rem){header{grid-template-columns:1fr}header img{order:-1;max-width:18rem;margin:auto}.ledger div{padding:.75rem .35rem;font-size:.85rem}}
+</style>
 </head>
 <body>
-
-<!-- ── Skip link ── -->
-<a href="#main-content" class="skip-link">Skip to main content</a>
-
-<!-- ── Custom cursor (desktop only, added via JS body class) ── -->
-<div id="cursor-dot" aria-hidden="true"></div>
-<div id="cursor-ring" aria-hidden="true"></div>
-
-<!-- ── Scroll progress bar ── -->
-<div id="scroll-progress" aria-hidden="true"><div id="scroll-progress-fill"></div></div>
-
-<!-- ════════════════════════════════════════
-     WELCOME SCREEN
-════════════════════════════════════════ -->
-<div id="welcome" role="dialog" aria-label="Welcome" aria-modal="true">
-  <div class="welcome-corner tl" aria-hidden="true"></div>
-  <div class="welcome-corner br" aria-hidden="true"></div>
-
-  <!-- Lang -->
-  <div class="welcome-lang">
-    <button class="welcome-lang-btn active" data-lang="en">EN</button>
-    <span style="color:var(--color-stone)">/</span>
-    <button class="welcome-lang-btn" data-lang="fr">FR</button>
-    <span style="color:var(--color-stone)">/</span>
-    <button class="welcome-lang-btn" data-lang="ar">AR</button>
-  </div>
-
-  <!-- Content -->
-  <div class="welcome-body">
-    <p class="welcome-name" id="welcome-name">Fouad Dadache</p>
-    <h1 class="welcome-title" id="welcome-greeting">Welcome</h1>
-    <p class="welcome-sub" id="welcome-sub">Glad you're here.</p>
-    <button class="welcome-btn" id="welcome-cta" data-magnetic data-cursor="view">
-      Enter Portfolio
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </button>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════
-     MAIN SITE
-════════════════════════════════════════ -->
-<div id="site">
-
-  <!-- ── NAVBAR ── -->
-  <header id="navbar" role="banner">
-    <div class="nav-inner">
-      <a class="nav-logo" href="#" aria-label="Back to top">FD</a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <button class="nav-link" data-section="about"      id="nav-about">About</button>
-        <button class="nav-link" data-section="experience" id="nav-experience">Experience</button>
-        <button class="nav-link" data-section="projects"   id="nav-projects">Projects</button>
-        <button class="nav-link" data-section="skills"     id="nav-skills">Skills</button>
-        <button class="nav-link" data-section="contact"    id="nav-contact">Contact</button>
-      </nav>
-
-      <div class="nav-right">
-        <div class="lang-toggle" aria-label="Language selector">
-          <button class="lang-btn active" data-lang="en" aria-label="Switch to English">EN</button>
-          <span class="lang-sep" aria-hidden="true">/</span>
-          <button class="lang-btn" data-lang="fr" aria-label="Passer en français">FR</button>
-          <span class="lang-sep" aria-hidden="true">/</span>
-          <button class="lang-btn" data-lang="ar" aria-label="التبديل إلى العربية">AR</button>
-        </div>
-        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ── MOBILE DRAWER ── -->
-  <div class="drawer-overlay" aria-hidden="true"></div>
-  <nav id="drawer" aria-label="Mobile navigation" aria-hidden="true">
-    <div class="drawer-header">
-      <span class="drawer-logo">FD</span>
-      <button class="drawer-close" id="drawer-close" aria-label="Close menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="drawer-links">
-      <button class="drawer-link" data-section="about"      id="dnav-about">About</button>
-      <button class="drawer-link" data-section="experience" id="dnav-experience">Experience</button>
-      <button class="drawer-link" data-section="projects"   id="dnav-projects">Projects</button>
-      <button class="drawer-link" data-section="skills"     id="dnav-skills">Skills</button>
-      <button class="drawer-link" data-section="contact"    id="dnav-contact">Contact</button>
-    </div>
-    <div class="drawer-footer">
-      <span class="drawer-lang-label">Language</span>
-      <div class="drawer-lang">
-        <button class="drawer-lang-btn active" data-lang="en">English</button>
-        <button class="drawer-lang-btn" data-lang="fr">Français</button>
-        <button class="drawer-lang-btn" data-lang="ar">العربية</button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ── MAIN ── -->
-  <main id="main-content">
-
-    <!-- ── HERO ── -->
-    <section id="hero" aria-label="Introduction">
-      <div class="hero-grid">
-
-        <!-- Left -->
-        <div class="hero-left">
-          <p class="hero-badge reveal hero-reveal" id="hero-badge">
-            <span class="badge-dot"></span>
-            Open to remote opportunities
-          </p>
-          <h2 class="hero-headline reveal hero-reveal" id="hero-headline"></h2>
-          <div class="hero-meta reveal hero-reveal">
-            <span class="hero-meta-item">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span id="hero-location">Bordj Bou Arreridj, Algeria</span>
-            </span>
-            <span class="meta-sep" aria-hidden="true">·</span>
-            <a href="mailto:Fbdadache@gmail.com" class="hero-meta-item hero-meta-link">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              Fbdadache@gmail.com
-            </a>
-          </div>
-        </div>
-
-        <!-- Right -->
-        <div class="hero-right">
-          <!-- Photo -->
-          <div class="hero-photo reveal hero-reveal" id="hero-photo-tilt">
-            <img src="assets/photo.jpg" alt="Fouad Dadache" loading="eager" />
-            <div class="hero-photo-shine" aria-hidden="true"></div>
-          </div>
-
-          <p class="hero-sub reveal hero-reveal" id="hero-sub"></p>
-
-          <div class="hero-actions reveal hero-reveal">
-            <a href="assets/Fouad_Dadache_CV_EN.pdf" download class="btn-clay" id="btn-cv-hero" data-magnetic>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span id="btn-cv-hero-label">Download CV</span>
-            </a>
-            <a href="mailto:Fbdadache@gmail.com" class="btn-outlined" id="btn-email-hero" data-magnetic></a>
-            <a href="https://www.linkedin.com/in/fouad-b-dadache-ab1907410" target="_blank" rel="noopener noreferrer" class="btn-outlined" id="btn-li-hero" data-magnetic></a>
-          </div>
-        </div>
-      </div>
-
-      <button class="scroll-hint" id="scroll-hint" aria-label="Scroll down" data-magnetic>
-        <span class="scroll-hint-arrow">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </span>
-        <span id="hero-scroll-label">Scroll to explore</span>
-      </button>
-      <div class="hero-divider" aria-hidden="true"></div>
-    </section>
-
-    <!-- ── ABOUT ── -->
-    <section id="about" class="section" aria-labelledby="about-title">
-      <span class="section-label reveal" id="about-label">About Me</span>
-
-      <div class="about-grid">
-        <div class="about-text">
-          <h2 class="section-title reveal" id="about-title">A student who builds while learning.</h2>
-          <p class="about-bio reveal" id="about-bio1"></p>
-          <p class="about-bio reveal" id="about-bio2"></p>
-        </div>
-        <div class="stats" id="about-stats">
-          <!-- rendered by JS -->
-        </div>
-      </div>
-
-      <!-- Education -->
-      <div class="edu-strip reveal">
-        <span class="section-label" id="edu-label">Education</span>
-        <div class="edu-grid" id="edu-grid">
-          <!-- rendered by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ── EXPERIENCE ── -->
-    <div class="section-stripe" id="experience" aria-labelledby="exp-title">
-      <div class="section-inner">
-        <span class="section-label reveal" id="exp-label">Experience</span>
-        <h2 class="section-title reveal" id="exp-title">What I've built so far.</h2>
-        <div id="exp-list">
-          <!-- rendered by JS -->
-        </div>
-      </div>
-    </div>
-
-    <!-- ── PROJECTS ── -->
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <span class="section-label reveal" id="projects-label">Projects</span>
-      <h2 class="section-title reveal" id="projects-title">Things I've launched.</h2>
-
-      <div class="projects-grid" id="projects-grid">
-        <!-- rendered by JS -->
-      </div>
-    </section>
-
-    <!-- ── SKILLS ── -->
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <span class="section-label reveal" id="skills-label">Skills</span>
-      <h2 class="section-title reveal" id="skills-title">Tools & capabilities.</h2>
-
-      <div class="skills-grid" id="skills-grid">
-        <!-- rendered by JS -->
-      </div>
-
-      <!-- Languages -->
-      <div class="lang-box reveal">
-        <span class="section-label" id="lang-label">Languages</span>
-        <div class="lang-bars" id="lang-bars">
-          <!-- rendered by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ── CONTACT ── -->
-    <section id="contact-section" aria-labelledby="contact-title">
-      <div class="contact-inner">
-        <span class="section-label reveal" id="contact-label">Contact</span>
-        <h2 class="contact-title reveal" id="contact-title">Let's connect.</h2>
-        <p class="contact-sub reveal" id="contact-sub">Available for remote or on-site opportunities.</p>
-
-        <div class="contact-cards reveal">
-          <a href="assets/Fouad_Dadache_CV_EN.pdf" download class="contact-card" id="contact-cv-card" data-cursor="view">
-            <div class="contact-card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </div>
-            <div class="contact-card-text">
-              <span class="contact-card-label" id="contact-cv-label">Download CV</span>
-              <span class="contact-card-value" dir="ltr" id="contact-cv-value">PDF — English</span>
-            </div>
-            <span class="contact-arrow" aria-hidden="true">→</span>
-          </a>
-
-          <a href="mailto:Fbdadache@gmail.com" class="contact-card" id="contact-email-card" data-cursor="view">
-            <div class="contact-card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </div>
-            <div class="contact-card-text">
-              <span class="contact-card-label" id="contact-email-label">Send an email</span>
-              <span class="contact-card-value" dir="ltr">Fbdadache@gmail.com</span>
-            </div>
-            <span class="contact-arrow" aria-hidden="true">→</span>
-          </a>
-
-          <a href="https://www.linkedin.com/in/fouad-b-dadache-ab1907410" target="_blank" rel="noopener noreferrer" class="contact-card" data-cursor="view">
-            <div class="contact-card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </div>
-            <div class="contact-card-text">
-              <span class="contact-card-label" id="contact-li-label">Connect on LinkedIn</span>
-              <span class="contact-card-value" dir="ltr">linkedin.com/in/fouad-b-dadache</span>
-            </div>
-            <span class="contact-arrow" aria-hidden="true">→</span>
-          </a>
-
-          <div class="contact-info">
-            <span class="contact-info-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span id="contact-location">Bordj Bou Arreridj, Algeria</span>
-            </span>
-            <span class="contact-info-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 6 6l.88-.88a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 15.92v1z"/></svg>
-              <span dir="ltr">0799647870</span>
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ── FOOTER ── -->
-  <footer role="contentinfo">
-    <div class="footer-inner">
-      <div class="footer-left">
-        <span class="footer-logo">FD</span>
-        <span class="footer-tagline" id="footer-built">Designed & built by Fouad Dadache</span>
-      </div>
-      <span class="footer-copy" id="footer-rights"></span>
-    </div>
-  </footer>
-
-</div><!-- #site -->
-
+<canvas id="sketch" aria-hidden="true"></canvas>
+<div class="wrap" id="app"></div>
 <script src="js/data.js"></script>
-<script src="js/main.js"></script>
-<script src="js/interactions.js"></script>
+<script>
+const figures={en:['ORCA story views in two days','ECONOVO launch participants','ECONOVO views in 24 hours'],
+fr:['vues des stories ORCA en deux jours','participants au lancement d’ECONOVO','vues ECONOVO en 24 heures'],
+ar:['مشاهدة لستوريات ORCA خلال يومين','مشاركاً في إطلاق ECONOVO','مشاهدة لـ ECONOVO خلال 24 ساعة']};
+function render(l){
+  const t=DATA[l], p={...DATA.personal,...DATA.personalByLang[l]};
+  const map=(a,f)=>a.map(f).join('');
+  const sec=(id,s,body)=>`<section id="${id}"><h2>${s.title}</h2><div>${body}</div></section>`;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.title=p.short;
+  app.innerHTML=`<nav>${map(Object.entries(t.nav),([k,v])=>`<a href="#${k}">${v}</a>`)}
+  <span class="langs">${map([['ar','ع'],['fr','FR'],['en','EN']],([k,v])=>`<button data-l="${k}" aria-pressed="${k===l}">${v}</button>`)}</span></nav>
+  <header><div><h1>${p.short}</h1><p class="head">${t.hero.headline.join(' ')}</p><p>${t.hero.sub}</p></div>
+  <img src="assets/photo.jpg" alt="${p.name}"></header>
+  <div class="ledger">${map(['76K','39','4500'],(n,i)=>`<div><b>${n}</b>${figures[l][i]}</div>`)}</div>
+  ${sec('about',t.about,`<p>${t.about.bio1}</p><p>${t.about.bio2}</p><ul>${map(t.about.edu,e=>`<li><h3>${e.degree}</h3>${e.inst}, <bdi>${e.period}</bdi></li>`)}</ul>`)}
+  ${sec('experience',t.experience,map(t.experience.items,x=>`<div class="item"><h3>${x.role}</h3><p>${x.org}, ${x.period}</p><ul>${map(x.bullets,b=>`<li>${b}</li>`)}</ul></div>`))}
+  ${sec('projects',t.projects,map(t.projects.items,x=>`<div class="item"><h3><bdi>${x.name}</bdi></h3><p>${x.tag}</p>${x.image?`<img src="${x.image}" alt="${x.name}" loading="lazy">`:''}<p>${x.desc}</p>${x.gallery?`<div class="shots">${map(x.gallery,g=>`<img src="${g}" alt="${x.name} story" loading="lazy">`)}</div>`:''}<a href="${x.url}" target="_blank" rel="noopener">${x.cta}</a></div>`))}
+  ${sec('skills',t.skills,map(t.skills.cats,c=>`<div class="item"><h3>${c.name}</h3><p>${c.items.join(l==='ar'?'، ':', ')}</p></div>`)+`<div class="item"><h3>${t.skills.langLabel}</h3>${map(t.skills.langs,x=>`<p>${x.name}: ${x.level}</p>`)}</div>`)}
+  ${sec('contact',t.contact,`<p>${t.contact.sub}</p><p><a href="mailto:${p.email}"><bdi>${p.email}</bdi></a></p><p><a href="tel:${p.phone}"><bdi>${p.phone}</bdi></a></p><p><a href="${p.linkedin}">${t.contact.liLbl}</a></p><p><a href="${t.contact.cvFile}" download>${t.contact.cvLbl} (${t.contact.cvValue})</a></p>`)}
+  <footer>© ${new Date().getFullYear()} ${t.footer.built}</footer>`;
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('fd-lang',b.dataset.l)}catch(e){}render(b.dataset.l)});
+}
+let lang;try{lang=localStorage.getItem('fd-lang')}catch(e){}
+render(DATA[lang]?lang:'en');
+</script>
+<script>
+/* pencil sketches that draw themselves, in the style of the portrait */
+(()=>{const c=document.getElementById('sketch'),g=c.getContext('2d');let W,H,q=[],n=0;
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener('resize',size);
+const ring=(x,y,rx,ry)=>Array.from({length:25},(_,i)=>[x+rx*Math.cos(i/24*6.5),y+ry*Math.sin(i/24*6.5)]);
+const shapes=[
+[ring(-32,0,26,18),ring(32,0,26,18),[[-6,-3],[0,-8],[6,-3]],[[-58,-4],[-75,-10]],[[58,-4],[75,-10]]],
+[[[0,-25],[-30,-35],[-60,-25],[-60,35],[-30,25],[0,35],[30,25],[60,35],[60,-25],[30,-35],[0,-25],[0,35]],[[-48,-14],[-12,-14]],[[-48,0],[-12,0]],[[12,-14],[48,-14]],[[12,0],[48,0]]],
+[[[-55,-28],[-22,-28],[-12,-42],[18,-42],[28,-28],[55,-28],[55,35],[-55,35],[-55,-28]],ring(0,4,22,22),ring(0,4,12,12)],
+[[[-60,45],[-42,38],[45,-49],[55,-39],[-32,48],[-60,45]],[[-42,38],[-32,48]],[[33,-37],[43,-27]]],
+[[[-75,30],[-35,-5],[-5,-18],[-15,-45],[25,-18],[55,-14],[75,8],[30,6],[0,35],[-20,8],[-75,30]],ring(40,-4,9,4)]];
+const j=v=>v+(Math.random()-.5)*2.5;
+function add(){const x=Math.random()*W,y=Math.random()*H,k=.7+Math.random()*.9;
+for(let pass=0;pass<2;pass++)for(const line of shapes[n%shapes.length])for(let i=1;i<line.length;i++){
+const [a,b]=line[i-1],[d,e]=line[i],m=Math.ceil(Math.hypot(d-a,e-b)/9);
+for(let t=0;t<m;t++)q.push([j(x+k*(a+(d-a)*t/m)),j(y+k*(b+(e-b)*t/m)),j(x+k*(a+(d-a)*(t+1)/m)),j(y+k*(b+(e-b)*(t+1)/m))])}
+for(let i=0;i<22;i++){const u=x+k*(30+i*5),v=y+k*55;q.push([u,j(v),u+18*k,j(v-28*k)])}n++}
+function stroke(s){g.strokeStyle='rgba(50,42,32,.3)';g.lineWidth=.9;g.beginPath();g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3]);g.stroke()}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){for(let i=0;i<7;i++)add();q.forEach(stroke);return}
+let f=0;(function tick(){if(q.length<20)add();q.splice(0,3).forEach(stroke);
+if(++f%8==0){g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.035)';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'}
+requestAnimationFrame(tick)})();
+for(let i=0;i<4;i++)add();q.splice(0,q.length*.7).forEach(stroke)})();
+</script>
 </body>
 </html>
